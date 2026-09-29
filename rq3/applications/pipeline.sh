@@ -23,7 +23,7 @@ echo "Using page size ${PAGE_SIZE}"
 
 echo ''
 echo '== COLLECTING CONTAINER DATA =='
-MAX_TRIES=3
+MAX_TRIES=100
 all_container_data=''
 pages=$(( (TOTAL + PAGE_SIZE - 1) / PAGE_SIZE ))
 for ((page=1; page<=pages; page++)); do
@@ -245,7 +245,7 @@ echo '***  END  NON-ZERO DEPENENCIES LISTS ***'
 
 for ecosystem in cargo golang maven npm; do
 	echo ''
-	echo "== EXTRACTING ECOSYSTEM (${ecosystem}) SPECIFIC DEPENDENCIWA =="
+	echo "== EXTRACTING ECOSYSTEM (${ecosystem}) SPECIFIC DEPENDENCIES =="
 
 	all_for_ecosystem=''
 	non_zero_for_ecosystem=''
@@ -299,8 +299,8 @@ for ecosystem in cargo golang maven npm; do
 		non_zero_counts="${non_zero_counts}${dependencies_count}
 "
 	done <<<"${all_for_ecosystem}"
-	all_counts="$(printf "%s" "${all_counts}")"
-	non_zero_counts="$(printf "%s" "${non_zero_counts}")"
+	all_counts="$(printf "%s" "$(echo "${non_zero_counts}" | grep -v '^$')")"
+	non_zero_counts="$(printf "%s" "$(echo "${non_zero_counts}" | grep -v '^$')")"
 
 	all_counts_size=$(wc -l <<<"${all_counts}")
 	non_zero_counts_size=$(wc -l <<<"${non_zero_counts}")
@@ -313,9 +313,9 @@ for ecosystem in cargo golang maven npm; do
 	echo "${all_counts}"
 	echo "***  END  ALL DEPENENCIES COUNTS FOR ${ecosystem} ***"
 	echo ''
-	echo "*** START NON-ZERO DEPENENCIES COUNTS FOR ${ecosystem} ***"
+	echo "*** START NON-ZERO DEPENDENCIES COUNTS FOR ${ecosystem} ***"
 	echo "${non_zero_counts}"
-	echo "***  END  NON-ZERO DEPENENCIES COUNTS FOR ${ecosystem} ***"
+	echo "***  END  NON-ZERO DEPENDENCIES COUNTS FOR ${ecosystem} ***"
 
 	echo ''
 	echo "== COMPUTING RESULTS FOR ${ecosystem} =="
