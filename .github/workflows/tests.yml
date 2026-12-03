@@ -39,8 +39,8 @@ jobs:
         uses: actions/cache@668228422ae6a00e4ad889ee87cd7109ec5666a7 # v5
         with:
           path: vcpkg
-          key: vcpkg-${{ runner.os }}-${{ hashFiles('zksbom-operator/third_party/oZKS/CMakeLists.txt') }}
-          restore-keys: vcpkg-${{ runner.os }}-
+          key: vcpkg-${{ runner.os }}-2026.07.29
+          restore-keys: vcpkg-${{ runner.os }}-2026.07.29
 
       - name: Install system build dependencies for oZKS
         run: |
@@ -52,8 +52,12 @@ jobs:
 
       - name: Bootstrap vcpkg
         run: |
+          # Pinned to the last vcpkg release before the last green CI run
+          # (2026-09-29) so the C++ dependency set (POCO, zlib, pcre2, …) is
+          # reproducible instead of tracking vcpkg's moving tip.
           if [ ! -f "vcpkg/bootstrap-vcpkg.sh" ]; then
-            git clone https://github.com/microsoft/vcpkg.git vcpkg --depth=1
+            git clone --depth=1 --branch 2026.07.29 \
+              https://github.com/microsoft/vcpkg.git vcpkg
           fi
           ./vcpkg/bootstrap-vcpkg.sh -disableMetrics
 

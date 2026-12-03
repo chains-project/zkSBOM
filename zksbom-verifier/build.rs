@@ -119,6 +119,14 @@ fn main() {
             println!("cargo:rustc-link-lib=static=PocoFoundation");
         }
 
+        // PocoFoundation (Poco 1.13+) references zlib and PCRE2 as external
+        // libraries instead of bundling them, so they must be linked *after*
+        // PocoFoundation. vcpkg installs both into vcpkg_installed/<triplet>/lib.
+        if !cfg!(target_os = "windows") {
+            println!("cargo:rustc-link-lib=static=pcre2-8");
+            println!("cargo:rustc-link-lib=static=z");
+        }
+
         // On Windows with static linking, OpenSSL libraries may have different names
         if cfg!(target_os = "windows") {
             println!("cargo:rustc-link-lib=static=libssl");
