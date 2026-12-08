@@ -1,0 +1,5 @@
+# rustc 1.100 changed type inference and breaks trie-db 0.29.1
+# (pulled in via sp-runtime); see rust-lang/rust#148922.
+[toolchain]
+channel = "1.99.0"
+components = ["rustfmt"]
